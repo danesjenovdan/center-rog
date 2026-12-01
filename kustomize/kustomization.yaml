@@ -11,4 +11,4 @@ resources:
 images:
   - name: rog
     newName: rg.fr-par.scw.cloud/djnd/rog-staging
-    newTag: '2f6b815c25d235ae37ad7f3eff09a3fa454ebfd4'
+    newTag: 'c50e5e516a382adea6b7e5a9d30e28a05bf4b149'
