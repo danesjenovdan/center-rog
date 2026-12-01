@@ -14,4 +14,4 @@ resources:
 images:
   - name: rog
     newName: rg.fr-par.scw.cloud/djnd/rog
-    newTag: '96d991b5bc8ca07a35e7440247b851607da518d6'
+    newTag: 'de4e2b7ef24b39b353b3e0ddc8951bb8770c33d2'
