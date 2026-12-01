@@ -109,6 +109,31 @@ class Membership(Timestampable):
         return f"{self.type} ({self.active}): {self.valid_from} - {self.valid_to}"
 
 
+class UserWorkshop(models.Model):
+    user = models.ForeignKey(
+        "User",
+        on_delete=models.CASCADE,
+        verbose_name=_("Uporabnik"),
+    )
+    workshop = models.ForeignKey(
+        Workshop,
+        on_delete=models.CASCADE,
+        verbose_name=_("Usposabljanje"),
+    )
+    created_at = models.DateTimeField(
+        auto_now_add=True,
+        verbose_name=_("Dodano"),
+    )
+
+    class Meta:
+        unique_together = ("user", "workshop")
+        verbose_name = _("Uporabnik - usposabljanje")
+        verbose_name_plural = _("Uporabniki - usposabljanja")
+
+    def __str__(self):
+        return f"{self.user} - {self.workshop}"
+
+
 class UserInterest(models.Model):
     name = models.TextField(verbose_name=_("Ime kategorije"))
 
@@ -216,7 +241,9 @@ class User(AbstractUser, Timestampable):
     interests = models.ManyToManyField(UserInterest, verbose_name="Kategorije zanimanj")
     # images
     workshops_attended = models.ManyToManyField(
-        Workshop, verbose_name="Opravljena usposabljanja"
+        Workshop,
+        through="UserWorkshop",
+        verbose_name="Opravljena usposabljanja",
     )
     uuid = models.UUIDField(default=uuid.uuid4, editable=False, unique=True)
     gallery = StreamField(
